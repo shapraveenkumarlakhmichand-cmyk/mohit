@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #121620 inset !important;
+  -webkit-text-fill-color: #e5e7eb !important;
+  caret-color: #e5e7eb;
+}
+
+@media print {
+  @page {
+    size: A6 portrait;
+    margin: 5mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #pos-printable-receipt,
+  #pos-printable-receipt * {
+    visibility: visible;
+  }
+
+  #pos-printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 9.5px !important;
+    line-height: 1.3 !important;
+    overflow: visible !important;
+  }
+
+  #pos-printable-receipt table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #pos-printable-receipt tr,
+  #pos-printable-receipt .print-keep-together {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #pos-printable-receipt img,
+  #pos-printable-receipt svg {
+    max-width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body:not(:has(#pos-printable-receipt)) #erp-printable-report,
+  body:not(:has(#pos-printable-receipt)) #erp-printable-report * {
+    visibility: visible;
+  }
+
+  body:not(:has(#pos-printable-receipt)) #erp-printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 8mm !important;
+  }
+
+  body:not(:has(#pos-printable-receipt)) #erp-printable-report .print\:hidden {
+    display: none !important;
+  }
+}

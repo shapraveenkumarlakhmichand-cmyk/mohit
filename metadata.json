@@ -1,0 +1,6 @@
+{
+  "name": "VyaparDesk ERP",
+  "description": "Free-tier Business Management Web App (ERP) with owner login, inactivity auto-lock, dashboard KPIs, and local-first business profile settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
